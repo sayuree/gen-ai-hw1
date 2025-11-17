@@ -1,0 +1,292 @@
+{
+  "nodes": [
+    {
+      "id": "section:0",
+      "label": "Intro",
+      "type": "section"
+    },
+    {
+      "id": "section:1",
+      "label": "Text / Content Generation",
+      "type": "section"
+    },
+    {
+      "id": "section:2",
+      "label": "Code Generation and Programming Assistants",
+      "type": "section"
+    },
+    {
+      "id": "section:3",
+      "label": "Image Generation and Creative Media",
+      "type": "section"
+    },
+    {
+      "id": "section:4",
+      "label": "Conversational Agents and Virtual Assistants",
+      "type": "section"
+    },
+    {
+      "id": "section:5",
+      "label": "Speech Synthesis and Voice Cloning",
+      "type": "section"
+    },
+    {
+      "id": "section:6",
+      "label": "Personalization & Recommendation Systems",
+      "type": "section"
+    },
+    {
+      "id": "section:7",
+      "label": "Drug Discovery and Molecular Design",
+      "type": "section"
+    },
+    {
+      "id": "section:8",
+      "label": "Data Augmentation and Synthetic Data",
+      "type": "section"
+    },
+    {
+      "id": "section:9",
+      "label": "Legal, Contract Analysis and Document Automation",
+      "type": "section"
+    },
+    {
+      "id": "section:10",
+      "label": "Generative Design and 3D / CAD Prototyping",
+      "type": "section"
+    },
+    {
+      "id": "term:LLM",
+      "label": "LLM",
+      "type": "term"
+    },
+    {
+      "id": "term:Generative AI",
+      "label": "Generative AI",
+      "type": "term"
+    },
+    {
+      "id": "term:Token",
+      "label": "Token",
+      "type": "term"
+    },
+    {
+      "id": "term:Context window",
+      "label": "Context window",
+      "type": "term"
+    },
+    {
+      "id": "term:Hallucination",
+      "label": "Hallucination",
+      "type": "term"
+    },
+    {
+      "id": "term:Prompt engineering",
+      "label": "Prompt engineering",
+      "type": "term"
+    },
+    {
+      "id": "term:AI Agent",
+      "label": "AI Agent",
+      "type": "term"
+    },
+    {
+      "id": "term:Fine-tuning",
+      "label": "Fine-tuning",
+      "type": "term"
+    },
+    {
+      "id": "term:Multimodal systems",
+      "label": "Multimodal systems",
+      "type": "term"
+    },
+    {
+      "id": "term:Few-shot learning",
+      "label": "Few-shot learning",
+      "type": "term"
+    },
+    {
+      "id": "term:Zero-shot learning",
+      "label": "Zero-shot learning",
+      "type": "term"
+    }
+  ],
+  "links": [
+    {
+      "source": "term:Generative AI",
+      "target": "section:0",
+      "explicit": 4,
+      "implicit": 2,
+      "section_label": "Intro",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:LLM",
+      "target": "section:1",
+      "explicit": 2,
+      "implicit": 4,
+      "section_label": "Text / Content Generation",
+      "term_label": "LLM"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:1",
+      "explicit": 0,
+      "implicit": 3,
+      "section_label": "Text / Content Generation",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Hallucination",
+      "target": "section:1",
+      "explicit": 1,
+      "implicit": 2,
+      "section_label": "Text / Content Generation",
+      "term_label": "Hallucination"
+    },
+    {
+      "source": "term:Prompt engineering",
+      "target": "section:1",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Text / Content Generation",
+      "term_label": "Prompt engineering"
+    },
+    {
+      "source": "term:AI Agent",
+      "target": "section:1",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Text / Content Generation",
+      "term_label": "AI Agent"
+    },
+    {
+      "source": "term:LLM",
+      "target": "section:2",
+      "explicit": 0,
+      "implicit": 2,
+      "section_label": "Code Generation and Programming Assistants",
+      "term_label": "LLM"
+    },
+    {
+      "source": "term:AI Agent",
+      "target": "section:2",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Code Generation and Programming Assistants",
+      "term_label": "AI Agent"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:3",
+      "explicit": 0,
+      "implicit": 2,
+      "section_label": "Image Generation and Creative Media",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Multimodal systems",
+      "target": "section:3",
+      "explicit": 0,
+      "implicit": 7,
+      "section_label": "Image Generation and Creative Media",
+      "term_label": "Multimodal systems"
+    },
+    {
+      "source": "term:LLM",
+      "target": "section:4",
+      "explicit": 0,
+      "implicit": 2,
+      "section_label": "Conversational Agents and Virtual Assistants",
+      "term_label": "LLM"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:4",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Conversational Agents and Virtual Assistants",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Context window",
+      "target": "section:4",
+      "explicit": 0,
+      "implicit": 2,
+      "section_label": "Conversational Agents and Virtual Assistants",
+      "term_label": "Context window"
+    },
+    {
+      "source": "term:AI Agent",
+      "target": "section:4",
+      "explicit": 0,
+      "implicit": 4,
+      "section_label": "Conversational Agents and Virtual Assistants",
+      "term_label": "AI Agent"
+    },
+    {
+      "source": "term:AI Agent",
+      "target": "section:5",
+      "explicit": 0,
+      "implicit": 2,
+      "section_label": "Speech Synthesis and Voice Cloning",
+      "term_label": "AI Agent"
+    },
+    {
+      "source": "term:Multimodal systems",
+      "target": "section:5",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Speech Synthesis and Voice Cloning",
+      "term_label": "Multimodal systems"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:6",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Personalization & Recommendation Systems",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:7",
+      "explicit": 0,
+      "implicit": 3,
+      "section_label": "Drug Discovery and Molecular Design",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:9",
+      "explicit": 2,
+      "implicit": 1,
+      "section_label": "Legal, Contract Analysis and Document Automation",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Hallucination",
+      "target": "section:9",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Legal, Contract Analysis and Document Automation",
+      "term_label": "Hallucination"
+    },
+    {
+      "source": "term:Generative AI",
+      "target": "section:10",
+      "explicit": 2,
+      "implicit": 8,
+      "section_label": "Generative Design and 3D / CAD Prototyping",
+      "term_label": "Generative AI"
+    },
+    {
+      "source": "term:Hallucination",
+      "target": "section:10",
+      "explicit": 0,
+      "implicit": 1,
+      "section_label": "Generative Design and 3D / CAD Prototyping",
+      "term_label": "Hallucination"
+    }
+  ]
+}

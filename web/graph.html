@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vocabulary ⇄ Report Relationship Graph</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+      #chart {
+        width: 100vw;
+        height: 100vh;
+      }
+      .legend {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 8px;
+        border-radius: 4px;
+      }
+      .term {
+        fill: #1f77b4;
+      }
+      .section {
+        fill: #ff7f0e;
+      }
+      line.explicit {
+        stroke: #2c7;
+        stroke-width: 2;
+        opacity: 0.9;
+      }
+      line.implicit {
+        stroke: #999;
+        stroke-dasharray: 4 2;
+        opacity: 0.8;
+      }
+    </style>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+  </head>
+  <body>
+    <div class="legend">
+      <div><strong>Legend</strong></div>
+      <div>
+        <svg width="14" height="8">
+          <line
+            x1="0"
+            y1="4"
+            x2="14"
+            y2="4"
+            stroke="#2c7"
+            stroke-width="3"
+          ></line>
+        </svg>
+        explicit mentions
+      </div>
+      <div>
+        <svg width="14" height="8">
+          <line
+            x1="0"
+            y1="4"
+            x2="14"
+            y2="4"
+            stroke="#999"
+            stroke-width="2"
+            stroke-dasharray="4 2"
+          ></line>
+        </svg>
+        implicit mentions
+      </div>
+      <div style="margin-top: 6px">
+        Tip: drag nodes to explore. Hover nodes to highlight edges.
+      </div>
+    </div>
+    <svg id="chart"></svg>
+    <script>
+      fetch("../data/stats.json")
+        .then((r) => r.json())
+        .then((data) => {
+          const width = window.innerWidth,
+            height = window.innerHeight;
+          const svg = d3
+            .select("#chart")
+            .attr("width", width)
+            .attr("height", height);
+
+          const nodes = data.nodes.map((n) => Object.assign({}, n));
+          // Create a map for id->index
+          const idIndex = new Map(nodes.map((n, i) => [n.id, i]));
+
+          // Build two link arrays: explicit and implicit (only when >0)
+          const explicitLinks = [];
+          const implicitLinks = [];
+          data.links.forEach((l) => {
+            const s = idIndex.get(l.source),
+              t = idIndex.get(l.target);
+            if (l.explicit > 0)
+              explicitLinks.push(
+                Object.assign({}, l, { source: s, target: t })
+              );
+            if (l.implicit > 0)
+              implicitLinks.push(
+                Object.assign({}, l, { source: s, target: t })
+              );
+          });
+
+          const simulation = d3
+            .forceSimulation(nodes)
+            .force(
+              "link",
+              d3
+                .forceLink()
+                .id((d, i) => i)
+                .distance((d) => 120)
+            )
+            .force("charge", d3.forceManyBody().strength(-400))
+            .force("center", d3.forceCenter(width / 2, height / 2));
+
+          // Draw implicit links (back)
+          const linkImp = svg
+            .append("g")
+            .attr("class", "implicit-links")
+            .selectAll("line")
+            .data(implicitLinks)
+            .join("line")
+            .attr("class", "implicit")
+            .attr("stroke-width", (d) =>
+              Math.max(1, Math.log(d.implicit + 1) * 1.5)
+            );
+
+          // Draw explicit links (front)
+          const linkExp = svg
+            .append("g")
+            .attr("class", "explicit-links")
+            .selectAll("line")
+            .data(explicitLinks)
+            .join("line")
+            .attr("class", "explicit")
+            .attr("stroke-width", (d) =>
+              Math.max(1, Math.log(d.explicit + 1) * 2)
+            );
+
+          const node = svg
+            .append("g")
+            .selectAll("g")
+            .data(nodes)
+            .join("g")
+            .call(drag(simulation));
+
+          node
+            .append("circle")
+            .attr("r", (d) => (d.type === "term" ? 14 : 18))
+            .attr("fill", (d) => (d.type === "term" ? "#1f77b4" : "#ff7f0e"));
+
+          node
+            .append("text")
+            .attr("x", 18)
+            .attr("y", 4)
+            .text((d) => d.label)
+            .style("font-size", "13px");
+
+          node
+            .on("mouseover", function (event, d) {
+              // highlight edges
+              svg.selectAll("line").style("opacity", 0.08);
+              svg
+                .selectAll("line")
+                .filter(
+                  (l) =>
+                    l.source === idIndex.get(d.id) ||
+                    l.target === idIndex.get(d.id)
+                )
+                .style("opacity", 1)
+                .style("stroke-width", function (l) {
+                  return d3.select(this).classed("explicit")
+                    ? Math.max(2, d3.select(this).attr("stroke-width"))
+                    : Math.max(1, d3.select(this).attr("stroke-width"));
+                });
+            })
+            .on("mouseout", function () {
+              svg.selectAll("line").style("opacity", 1);
+            });
+
+          simulation.on("tick", () => {
+            linkImp
+              .attr("x1", (d) => nodes[d.source].x)
+              .attr("y1", (d) => nodes[d.source].y)
+              .attr("x2", (d) => nodes[d.target].x)
+              .attr("y2", (d) => nodes[d.target].y);
+
+            linkExp
+              .attr("x1", (d) => nodes[d.source].x)
+              .attr("y1", (d) => nodes[d.source].y)
+              .attr("x2", (d) => nodes[d.target].x)
+              .attr("y2", (d) => nodes[d.target].y);
+
+            node.attr("transform", (d) => `translate(${d.x},${d.y})`);
+          });
+
+          function drag(sim) {
+            function dragstarted(event, d) {
+              if (!event.active) sim.alphaTarget(0.3).restart();
+              d.fx = d.x;
+              d.fy = d.y;
+            }
+            function dragged(event, d) {
+              d.fx = event.x;
+              d.fy = event.y;
+            }
+            function dragended(event, d) {
+              if (!event.active) sim.alphaTarget(0);
+              d.fx = null;
+              d.fy = null;
+            }
+            return d3
+              .drag()
+              .on("start", dragstarted)
+              .on("drag", dragged)
+              .on("end", dragended);
+          }
+        })
+        .catch((err) => {
+          document.body.innerText = "Failed to load stats.json: " + err;
+        });
+    </script>
+  </body>
+</html>
