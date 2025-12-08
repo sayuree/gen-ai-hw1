@@ -41,10 +41,10 @@ class Provider(StrEnum):
 
 # 1. EMBEDDINGS SOURCE
 # Note: Groq does NOT support embeddings. If using Groq for LLM, use others for embeddings.
-EMBEDDING_SOURCE = Provider.AZURE
+EMBEDDING_SOURCE = Provider.LOCAL
 
 # 2. LLM (CHAT) SOURCE
-LLM_SOURCE = Provider.AZURE
+LLM_SOURCE = Provider.LOCAL
 
 
 class Models:

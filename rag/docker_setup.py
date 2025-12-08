@@ -1,6 +1,6 @@
 # First, ensure no old container with the same name is running
-from shell_commands import run_shell_command
-from configuration import WEAVIATE_CONTAINER_NAME, WEAVIATE_IMAGE, WEAVIATE_HTTP_PORT, WEAVIATE_GRPC_PORT
+from rag.shell_commands import run_shell_command
+from rag.configuration import WEAVIATE_CONTAINER_NAME, WEAVIATE_IMAGE, WEAVIATE_HTTP_PORT, WEAVIATE_GRPC_PORT
 print(f"--- Stopping and removing any existing container named '{WEAVIATE_CONTAINER_NAME}' ---")
 stop_command = f"docker stop {WEAVIATE_CONTAINER_NAME} 2>/dev/null; docker rm {WEAVIATE_CONTAINER_NAME} 2>/dev/null"
 run_shell_command(stop_command)
